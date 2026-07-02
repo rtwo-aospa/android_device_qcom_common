@@ -37,6 +37,9 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
 # AOSPA-QCOM Specific Required SEPolicy
 ifneq ($(AOSPA_BUILD),)
     SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-        $(COMMON_SEPOLICY_PATH)/aospa/private \
-        $(COMMON_SEPOLICY_PATH)/pixel/private
+        $(COMMON_SEPOLICY_PATH)/aospa/private
+    ifneq ($(TARGET_EXCLUDE_PIXEL_SEPOLICY),true)
+        SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+            $(COMMON_SEPOLICY_PATH)/pixel/private
+    endif
 endif
